@@ -120,9 +120,10 @@ section{padding:clamp(60px,8vw,104px) 0;position:relative}
 
 /* ---------- duo cards (home: cursuri + magazin) ---------- */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-.duo-card{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;display:flex;align-items:flex-end;padding:2rem;color:#fff;box-shadow:var(--shadow)}
-.duo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s}
-.duo-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(27,31,59,.15),rgba(27,31,59,.82))}
+.duo-card{position:relative;isolation:isolate;border-radius:var(--r);overflow:hidden;min-height:300px;display:flex;align-items:flex-end;padding:2rem;color:#fff;box-shadow:var(--shadow)}
+.duo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .7s}
+.duo-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,31,59,.15),rgba(27,31,59,.82))}
+.duo-card>div{position:relative;z-index:2}
 .duo-card:hover img{transform:scale(1.06)}
 .duo-card h3{color:#fff;font-size:1.7rem;margin-bottom:.4rem}
 .duo-card p{color:#e9e9f3;font-size:.95rem;margin-bottom:1rem}
